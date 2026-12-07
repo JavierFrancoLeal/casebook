@@ -8,10 +8,7 @@
     "url": "https://github.com/JavierFrancoLeal"
   },
   "homepage": "https://github.com/JavierFrancoLeal/casebook",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/JavierFrancoLeal/casebook.git"
-  },
+  "repository": "https://github.com/JavierFrancoLeal/casebook",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Audit this repository's Casebook memory tiers and flag any recurrence clusters ready to compile into tests",
