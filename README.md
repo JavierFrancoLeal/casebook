@@ -62,6 +62,35 @@ npm test
 
 ---
 
+## Support Matrix (Field-Verified Only)
+
+| Environment | Verification Tier | Notes |
+| :--- | :--- | :--- |
+| **Google Antigravity (Gemini)** | **Battle-Tested in Daily Production** | Native plugin (`plugin.json`) + `casebook-tier0-guard` hook enforcing the `<= 900`-token ceiling. |
+| **OpenAI Codex CLI** | **Battle-Tested in Daily Production** | Enforces lean `AGENTS.md` constitutions (measured `609` tokens in active daily config). |
+| **DeepSeek Harness (DSH)** | **Battle-Tested in Daily Production** | Shared `CASE-NNN` cold archive and cross-project postmortem lookup. |
+| **Node.js `>= 18` CLI** | **Battle-Tested in Daily Production** | Zero-dependency `verify-casebook.mjs` oracle (`npm test` `6/6` PASS). |
+| **Claude Code (`CLAUDE.md`) & Other Agents** | **Experimental / Untested in Live Production** | Plain Markdown + YAML frontmatter is structurally portable, though not run daily by the maintainer. |
+
+---
+
+## Field Evidence (Real Bugs Caught & Measured Savings)
+
+All precedents below live in [`docs/ENGINEERING_POSTMORTEMS.md`](./docs/ENGINEERING_POSTMORTEMS.md) and are verifiable locally via `npm test` and `verify-casebook.mjs`:
+
+- **Cross-Project Precedents (`CASE-100`..`CASE-110`):** 11 real production defects captured across desktop Electron, Node.js, HTTP security, SARIF, and agent hooks — **9 compiled into executable Tier-2 tests/guards (`0` tok/turn ongoing prompt cost)**, 1 active prose case (`CASE-109`), and 1 unresolved anomaly tracked in Open Symptoms Radar (`CASE-110`).
+- **Concrete High-Impact Bugs Compiled:** `CASE-100` (`99.98%` silent multi-frame `.zstd` truncation in Node.js `<= v24.21.0`), `CASE-101` (Electron `backgroundThrottling` occluded splash screen blocking 100% of clicks), `CASE-104` (`PointerEvent` truthy bypass on DOM click handlers), and `CASE-107` (quoted CLI flag regex bypass in shell hooks).
+- **Tier-0 Budget Oracle:** Flags `AGENTS.md` prompt bloat above `900` tokens per repo at `0` LLM tokens in `verify-casebook.mjs` (and enforces a hard `BLOCK` via `evaluateCasebook` when run inside [`agent-governor`](https://github.com/JavierFrancoLeal/agent-governor)).
+
+---
+
+## When to Use This Tool
+
+- **Use `casebook` standalone** when you want bounded-entropy constitutional memory (`<= 900` tok Tier-0 cap + cold `CASE-NNN` archive) with zero dependencies.
+- **Use [`agent-governor`](https://github.com/JavierFrancoLeal/agent-governor)** if you want `casebook` bundled with `red-first-gate`, `forensic-contracts`, `governed-browser`, Backpack Budget Gates, and the 3-brain coordinator (`agent-governor brain`).
+
+---
+
 ## Open-Source Agent Governance Suite
 
 | Repository | Role | Status |
